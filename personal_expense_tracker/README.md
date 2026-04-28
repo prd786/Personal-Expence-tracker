@@ -1,27 +1,51 @@
 # Personal Expense Tracker
 
-This project is now a Flask-based web app for managing personal expenses with a modern interface and SQLite database storage.
+This project uses a more standard Flask package layout for a scalable app structure.
+
+## Structure
+
+```text
+personal_expense_tracker/
+├── app/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── db.py
+│   ├── auth/
+│   │   ├── __init__.py
+│   │   └── routes.py
+│   ├── tracker/
+│   │   ├── __init__.py
+│   │   └── routes.py
+│   ├── static/
+│   └── templates/
+├── instance/
+│   └── expenses.db
+├── tests/
+├── run.py
+├── main.py
+└── requirements.txt
+```
 
 ## Features
 
-- Add expenses from a browser form
-- View spending in a clean dashboard
-- Search and filter by category
-- See total, average, and top category insights
-- Edit and delete saved expenses
-- Category summaries powered by SQL queries
-- Export all expenses to Excel (`.xlsx`)
-- Keep data stored locally in SQLite
+- Dummy login page and protected dashboard
+- Add, edit, delete, search, and filter expenses
+- Monthly budget tracking
+- Category summaries from SQL queries
+- Excel export
+- SQLite storage inside `instance/expenses.db`
 
 ## Run the project
 
 ```bash
 pip install -r requirements.txt
-python3 main.py
+python3 run.py
 ```
 
 Then open `http://127.0.0.1:5001`
 
-## Data storage
+## Notes
 
-The app stores live data in `expenses.db`. Existing data from `newfile.json` is imported automatically the first time the database is created.
+- `run.py` is the standard entry point.
+- `main.py` is kept as a compatibility runner.
+- If an older root-level `expenses.db` exists, it is copied into `instance/expenses.db` automatically on first startup.

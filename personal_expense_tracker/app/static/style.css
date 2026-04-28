@@ -156,7 +156,8 @@ label span,
 .stat-card span,
 .feature-panel p,
 .auth-switch,
-.connection-row span {
+.connection-row span,
+.credential-card span {
     color: var(--muted);
 }
 
@@ -568,6 +569,51 @@ th {
     padding: 24px 16px;
 }
 
+.auth-stage {
+    width: min(1180px, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+.auth-showcase {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    background: linear-gradient(145deg, rgba(255, 250, 244, 0.94), rgba(235, 253, 248, 0.82));
+    box-shadow: var(--shadow);
+    border-radius: 28px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-showcase h1 {
+    max-width: 12ch;
+}
+
+.demo-credentials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.credential-card {
+    display: grid;
+    gap: 8px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid var(--line);
+}
+
+.credential-card strong {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.04rem;
+    overflow-wrap: anywhere;
+}
+
 .auth-card {
     width: min(520px, 100%);
     border-radius: 28px;
@@ -576,9 +622,8 @@ th {
     gap: 20px;
 }
 
-.auth-copy h1 {
-    max-width: 13ch;
-    font-size: clamp(2rem, 4vw, 3.6rem);
+.auth-copy h2 {
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
 }
 
 .auth-divider {
@@ -621,6 +666,7 @@ th {
 }
 
 @media (max-width: 900px) {
+    .auth-stage,
     .landing-hero,
     .hero,
     .content-grid,
@@ -628,7 +674,8 @@ th {
     .filter-form,
     .hero-stats,
     .feature-grid,
-    .account-grid {
+    .account-grid,
+    .demo-credentials {
         grid-template-columns: 1fr;
     }
 
@@ -673,6 +720,7 @@ th {
     .hero,
     .panel,
     .feature-panel,
+    .auth-showcase,
     .auth-card {
         padding: 20px;
     }

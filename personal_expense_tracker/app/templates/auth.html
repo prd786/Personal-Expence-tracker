@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Money Note{% endblock %}
+
+{% block shell %}
+<div class="auth-shell">
+    <section class="auth-stage">
+        <div class="auth-showcase">
+            <p class="eyebrow">Secure Entry</p>
+            <h1>Login first, then step straight into your personal expense tracker.</h1>
+            <p class="hero-text">
+                This version uses a dummy login so you can test the full flow today without Google auth or external setup.
+            </p>
+            <div class="demo-credentials">
+                <div class="credential-card">
+                    <span>Demo Email</span>
+                    <strong>{{ demo_email }}</strong>
+                </div>
+                <div class="credential-card">
+                    <span>Demo Password</span>
+                    <strong>{{ demo_password }}</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-card">
+            <a class="brand-mark" href="{{ url_for('login') }}">Money Note</a>
+            <div class="auth-copy">
+                <p class="eyebrow">Dummy Login</p>
+                <h2>Sign in to continue</h2>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <section class="flash-stack compact">
+                        {% for category, message in messages %}
+                            <div class="flash {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </section>
+                {% endif %}
+            {% endwith %}
+
+            <form method="post" class="expense-form">
+                <label>
+                    <span>Email</span>
+                    <input type="email" name="email" value="{{ demo_email }}" placeholder="name@example.com" required>
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" name="password" value="{{ demo_password }}" placeholder="Enter password" required>
+                </label>
+                <button type="submit" class="button primary wide">Login</button>
+            </form>
+
+            <p class="auth-switch">Use the demo credentials above to access the tracker page.</p>
+        </div>
+    </section>
+</div>
+{% endblock %}
